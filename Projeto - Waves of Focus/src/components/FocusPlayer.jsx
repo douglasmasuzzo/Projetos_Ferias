@@ -116,7 +116,9 @@ export default function FocusPlayer() {
           isReady={isReady}
           isPlaying={isPlaying}
           error={error}
+          watchUrl={toWatchUrl(environment.videoId)}
           onPlay={togglePlay}
+          onNextStation={() => goToStation(1)}
           onRetry={retry}
         />
 
@@ -126,8 +128,6 @@ export default function FocusPlayer() {
           onTogglePlay={togglePlay}
           onPrev={() => goToStation(-1)}
           onNext={() => goToStation(1)}
-          canPrev={stationIndex > 0}
-          canNext={stationIndex < ENVIRONMENTS.length - 1}
           volume={volume}
           onVolumeChange={setVolume}
           onMuteToggle={toggleMute}

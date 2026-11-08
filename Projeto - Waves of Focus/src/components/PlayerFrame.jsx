@@ -1,6 +1,16 @@
-import { IconPlay, IconRetry } from './icons.jsx'
+import { IconExternal, IconPlay, IconRetry } from './icons.jsx'
 
-export default function PlayerFrame({ containerId, isLoading, isReady, isPlaying, error, onPlay, onRetry }) {
+export default function PlayerFrame({
+  containerId,
+  isLoading,
+  isReady,
+  isPlaying,
+  error,
+  watchUrl,
+  onPlay,
+  onNextStation,
+  onRetry,
+}) {
   const showOverlay = Boolean(error) || (!isPlaying && isReady)
   const showLoading = isLoading && !error
 
@@ -19,10 +29,19 @@ export default function PlayerFrame({ containerId, isLoading, isReady, isPlaying
         <div className="player-overlay player-overlay-error" role="alert">
           <p className="overlay-title">Falha na estação</p>
           <p className="overlay-text">{error}</p>
-          <button type="button" className="ghost-btn" onClick={onRetry}>
-            <IconRetry width={16} height={16} />
-            Tentar novamente
-          </button>
+          <div className="player-error-actions">
+            <button type="button" className="ghost-btn" onClick={onRetry}>
+              <IconRetry width={16} height={16} />
+              Tentar novamente
+            </button>
+            <a className="ghost-btn" href={watchUrl} target="_blank" rel="noreferrer">
+              <IconExternal width={16} height={16} />
+              Abrir no YouTube
+            </a>
+            <button type="button" className="ghost-btn" onClick={onNextStation}>
+              Próxima estação
+            </button>
+          </div>
         </div>
       ) : (
         showOverlay && (

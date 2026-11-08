@@ -20,8 +20,6 @@ export default function PlayerControls({
   onTogglePlay,
   onPrev,
   onNext,
-  canPrev,
-  canNext,
   volume,
   onVolumeChange,
   onMuteToggle,
@@ -32,7 +30,6 @@ export default function PlayerControls({
         type="button"
         className="ctl-btn"
         onClick={onPrev}
-        disabled={!canPrev}
         aria-label="Estação anterior"
         title="Estação anterior"
       >
@@ -54,7 +51,6 @@ export default function PlayerControls({
         type="button"
         className="ctl-btn"
         onClick={onNext}
-        disabled={!canNext}
         aria-label="Próxima estação"
         title="Próxima estação"
       >

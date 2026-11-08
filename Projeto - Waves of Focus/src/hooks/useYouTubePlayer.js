@@ -1,23 +1,76 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 let apiPromise = null
+const YOUTUBE_API_URL = 'https://www.youtube.com/iframe_api'
+const API_LOAD_TIMEOUT = 15000
+const PLAYER_READY_TIMEOUT = 15000
 
 function loadYouTubeApi() {
   if (window.YT && window.YT.Player) {
     return Promise.resolve(window.YT)
   }
   if (!apiPromise) {
-    apiPromise = new Promise((resolve) => {
+    apiPromise = new Promise((resolve, reject) => {
+      let settled = false
+      let timeoutId
+      let createdScript = false
+      let tag = document.querySelector(`script[src="${YOUTUBE_API_URL}"]`)
       const previousHandler = window.onYouTubeIframeAPIReady
-      window.onYouTubeIframeAPIReady = () => {
-        if (typeof previousHandler === 'function') previousHandler()
+
+      const cleanup = () => {
+        window.clearTimeout(timeoutId)
+        if (window.onYouTubeIframeAPIReady === handleReady) {
+          window.onYouTubeIframeAPIReady = previousHandler || null
+        }
+        tag?.removeEventListener('error', handleError)
+      }
+
+      const fail = (message) => {
+        if (settled) return
+        settled = true
+        cleanup()
+        if (createdScript) tag?.remove()
+        reject(new Error(message))
+      }
+
+      const handleReady = () => {
+        if (settled) return
+        if (!window.YT?.Player) {
+          fail('O YouTube carregou sem inicializar o player.')
+          return
+        }
+        settled = true
+        cleanup()
+        try {
+          if (typeof previousHandler === 'function') previousHandler()
+        } catch {
+          // A inicialização do player não deve depender de handlers externos.
+        }
         resolve(window.YT)
       }
-      const tag = document.createElement('script')
-      tag.src = 'https://www.youtube.com/iframe_api'
-      tag.async = true
-      document.head.appendChild(tag)
+
+      const handleError = () => {
+        fail('Não foi possível carregar a API do YouTube. Verifique sua conexão e tente novamente.')
+      }
+
+      window.onYouTubeIframeAPIReady = handleReady
+      timeoutId = window.setTimeout(() => {
+        fail('O YouTube demorou para responder. Verifique sua conexão e tente novamente.')
+      }, API_LOAD_TIMEOUT)
+
+      if (!tag) {
+        tag = document.createElement('script')
+        tag.src = YOUTUBE_API_URL
+        tag.async = true
+        createdScript = true
+      }
+      tag.addEventListener('error', handleError, { once: true })
+      if (createdScript) document.head.appendChild(tag)
     })
+      .catch((error) => {
+        apiPromise = null
+        throw error
+      })
   }
   return apiPromise
 }
@@ -28,6 +81,7 @@ const ERROR_MESSAGES = {
   100: 'Vídeo não encontrado ou removido — URL desatualizada.',
   101: 'O vídeo não permite incorporação.',
   150: 'O vídeo não permite incorporação.',
+  153: 'O YouTube não identificou a origem desta página. Verifique a configuração do domínio no deploy.',
   blocked: 'A reprodução foi bloqueada neste navegador.',
 }
 
@@ -53,6 +107,12 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
     let cancelled = false
     let player = null
     let gestureHandler = null
+    let readyTimeoutId
+
+    const clearReadyTimeout = () => {
+      window.clearTimeout(readyTimeoutId)
+      readyTimeoutId = null
+    }
 
     const detachGestures = () => {
       if (gestureHandler) {
@@ -72,6 +132,12 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
     loadYouTubeApi()
       .then((YT) => {
         if (cancelled) return
+
+        readyTimeoutId = window.setTimeout(() => {
+          if (cancelled) return
+          setIsLoading(false)
+          setError('O player do YouTube não respondeu. Tente novamente ou abra o vídeo no YouTube.')
+        }, PLAYER_READY_TIMEOUT)
 
         // Browsers bloqueiam autoplay com som no primeiro acesso. O primeiro
         // gesto real do usuário (clique/toque fora dos controles) libera a
@@ -107,10 +173,12 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
             modestbranding: 1,
             iv_load_policy: 3,
             playsinline: 1,
+            origin: window.location.origin,
           },
           events: {
             onReady: (event) => {
               if (cancelled) return
+              clearReadyTimeout()
               player = event.target
               playerRef.current = player
               try {
@@ -129,21 +197,24 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
             },
             onError: (event) => {
               if (cancelled) return
+              clearReadyTimeout()
               setIsLoading(false)
               setError(describeError(event.data))
             },
           },
         })
       })
-      .catch(() => {
+      .catch((loadError) => {
+        clearReadyTimeout()
         if (!cancelled) {
           setIsLoading(false)
-          setError('Não foi possível carregar o player do YouTube.')
+          setError(loadError.message || 'Não foi possível carregar o player do YouTube.')
         }
       })
 
     return () => {
       cancelled = true
+      clearReadyTimeout()
       detachGestures()
       if (player && typeof player.destroy === 'function') {
         player.destroy()
