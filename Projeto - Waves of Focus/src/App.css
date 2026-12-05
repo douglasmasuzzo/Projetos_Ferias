@@ -3,10 +3,11 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: clamp(12px, 3vw, 24px) clamp(8px, 2vw, 16px);
   background: var(--station-gradient);
   transition: background 0.9s ease;
   isolation: isolate;
@@ -75,6 +76,88 @@
   overflow: hidden;
 }
 
+.ambient-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.2), transparent 55%),
+    var(--station-gradient);
+}
+
+.ambient-scene__glow,
+.ambient-scene__horizon,
+.ambient-scene__motion {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.ambient-scene__glow {
+  inset: -25%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.22), transparent 48%);
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+
+.ambient-scene__horizon {
+  inset: 38% -5% -15%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(10, 14, 30, 0.06), rgba(5, 7, 16, 0.56));
+}
+
+.ambient-scene__motion {
+  inset: 0;
+  opacity: 0.28;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 18px,
+    rgba(255, 255, 255, 0.4) 19px,
+    transparent 20px 34px
+  );
+  animation: ambient-flow 1.4s linear infinite;
+}
+
+.ambient-scene--cloud .ambient-scene__motion {
+  inset: 15% -40%;
+  opacity: 0.5;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.28), transparent 60%);
+  animation: ambient-drift 22s ease-in-out infinite alternate;
+}
+
+.ambient-scene--city .ambient-scene__horizon,
+.ambient-scene--neon .ambient-scene__horizon {
+  inset: 52% 0 0;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5%, rgba(8, 10, 24, 0.75) 5.2% 8%),
+    linear-gradient(180deg, transparent, rgba(5, 7, 16, 0.8));
+}
+
+.ambient-scene--neon .ambient-scene__glow {
+  background:
+    radial-gradient(ellipse at 25% 60%, rgba(255, 50, 204, 0.5), transparent 30%),
+    radial-gradient(ellipse at 75% 40%, rgba(65, 225, 255, 0.38), transparent 34%);
+}
+
+.ambient-scene--rain .ambient-scene__motion,
+.ambient-scene--city .ambient-scene__motion,
+.ambient-scene--neon .ambient-scene__motion {
+  transform: skewX(-12deg);
+}
+
+@keyframes ambient-drift {
+  to {
+    transform: translate3d(8%, -4%, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-flow {
+  to {
+    transform: translate3d(-18px, 18px, 0) skewX(-12deg);
+  }
+}
+
 .player-frame iframe {
   display: block;
   width: 100%;
@@ -82,9 +165,14 @@
   border: 0;
 }
 
+.player-frame-fallback iframe {
+  visibility: hidden;
+}
+
 .player-overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -107,6 +195,11 @@
 
 .player-overlay-error {
   background: rgba(24, 6, 10, 0.66);
+  cursor: default;
+}
+
+.player-overlay-fallback {
+  background: rgba(8, 10, 18, 0.38);
   cursor: default;
 }
 
@@ -415,8 +508,17 @@
 }
 
 @media (max-width: 520px) {
-  .focus-player {
-    padding: 12px 8px;
+  .card {
+    border-radius: 18px;
+  }
+
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .player-controls {
+    gap: 8px;
+    padding: 12px 14px;
   }
 
   .ctl-btn-primary {
@@ -424,8 +526,169 @@
     height: 48px;
   }
 
+  .volume-control {
+    gap: 6px;
+  }
+
+  .now-playing {
+    gap: 8px;
+    padding: 2px 14px 12px;
+  }
+
+  .np-status {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+
   .np-track {
     font-size: 0.82rem;
+  }
+
+  .environment-selector {
+    gap: 7px;
+    padding: 0 14px 16px;
+  }
+
+  .env-chip {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .player-overlay {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .overlay-text {
+    font-size: 0.8rem;
+  }
+
+  .ghost-btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .focus-player {
+    padding: 8px 6px;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .player-controls {
+    gap: 6px;
+    padding: 10px 10px;
+  }
+
+  .ctl-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ctl-btn-primary {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ctl-btn-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .volume-slider {
+    min-width: 48px;
+  }
+
+  .now-playing {
+    padding-right: 10px;
+    padding-left: 10px;
+    flex-wrap: wrap;
+  }
+
+  .now-playing-text {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .environment-selector {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .env-chip {
+    gap: 5px;
+    padding: 7px 8px;
+  }
+}
+
+@media (max-height: 540px) {
+  .focus-player {
+    align-items: flex-start;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-height: 540px) and (min-width: 521px) {
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(238px, 0.8fr);
+    grid-template-areas:
+      "header header"
+      "player controls"
+      "player now"
+      "player stations";
+    max-width: 1100px;
+    border-radius: 16px;
+  }
+
+  .app-header {
+    grid-area: header;
+    padding: 10px 16px;
+  }
+
+  .player-frame {
+    grid-area: player;
+    min-height: 180px;
+    aspect-ratio: auto;
+  }
+
+  .player-controls {
+    grid-area: controls;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px 12px 4px;
+    border-top: 0;
+  }
+
+  .volume-control {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .now-playing {
+    grid-area: now;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 12px 8px;
+  }
+
+  .environment-selector {
+    grid-area: stations;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px 12px 12px;
+  }
+
+  .env-chip {
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 6px 9px;
+    font-size: 0.68rem;
   }
 }
 
@@ -435,7 +698,9 @@
     transition: none;
   }
 
-  .spinner {
+  .spinner,
+  .ambient-scene__glow,
+  .ambient-scene__motion {
     animation-duration: 1.6s;
   }
 }

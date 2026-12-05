@@ -1,6 +1,5 @@
 // Estações de foco do Waves of Focus.
-// Cada estação aponta para um vídeo/transmissão pública do YouTube com playability
-// verificada (checada em 29/08/2026 via página de watch e oEmbed).
+// Estações podem usar um vídeo externo ou uma experiência totalmente local.
 export const ENVIRONMENTS = [
   {
     id: 'lofi-sky',
@@ -14,9 +13,10 @@ export const ENVIRONMENTS = [
   {
     id: 'rainy-city-night',
     label: 'Cidade à noite (chuva)',
-    title: "90's Tokyo Street • Rainy Lofi",
-    artist: 'Lofi on the Rooftop',
-    videoId: '4Q9jq-tdOoE',
+    title: 'Cidade chuvosa à noite',
+    artist: 'Ambiente local',
+    videoId: null,
+    localOnly: true,
     icon: 'city',
     gradient: 'linear-gradient(180deg, #10121c 0%, #232946 55%, #3d4a7a 100%)',
   },

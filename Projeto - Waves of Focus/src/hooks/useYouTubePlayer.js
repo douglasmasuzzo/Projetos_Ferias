@@ -4,6 +4,7 @@ let apiPromise = null
 const YOUTUBE_API_URL = 'https://www.youtube.com/iframe_api'
 const API_LOAD_TIMEOUT = 15000
 const PLAYER_READY_TIMEOUT = 15000
+const PLAYER_START_TIMEOUT = 8000
 
 function loadYouTubeApi() {
   if (window.YT && window.YT.Player) {
@@ -89,8 +90,9 @@ function describeError(code) {
   return ERROR_MESSAGES[code] || 'Não foi possível reproduzir este vídeo.'
 }
 
-export function useYouTubePlayer(containerId, videoId, initialVolume) {
+export function useYouTubePlayer(containerId, videoId, initialVolume, enabled = true) {
   const playerRef = useRef(null)
+  const playAttemptTimeoutRef = useRef(null)
   const volumeRef = useRef(initialVolume)
   const [reloadKey, setReloadKey] = useState(0)
   const [isReady, setIsReady] = useState(false)
@@ -101,6 +103,14 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
   volumeRef.current = initialVolume
 
   useEffect(() => {
+    if (!enabled) {
+      setIsLoading(false)
+      setError(null)
+      setIsReady(false)
+      setIsPlaying(false)
+      return
+    }
+
     const frame = document.getElementById(containerId)
     if (!frame) return
 
@@ -112,6 +122,11 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
     const clearReadyTimeout = () => {
       window.clearTimeout(readyTimeoutId)
       readyTimeoutId = null
+    }
+
+    const clearPlayAttemptTimeout = () => {
+      window.clearTimeout(playAttemptTimeoutRef.current)
+      playAttemptTimeoutRef.current = null
     }
 
     const detachGestures = () => {
@@ -193,11 +208,15 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
             },
             onStateChange: (event) => {
               if (cancelled) return
+              if (event.data === YT.PlayerState.PLAYING) {
+                clearPlayAttemptTimeout()
+              }
               setIsPlaying(event.data === YT.PlayerState.PLAYING)
             },
             onError: (event) => {
               if (cancelled) return
               clearReadyTimeout()
+              clearPlayAttemptTimeout()
               setIsLoading(false)
               setError(describeError(event.data))
             },
@@ -215,6 +234,7 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
     return () => {
       cancelled = true
       clearReadyTimeout()
+      clearPlayAttemptTimeout()
       detachGestures()
       if (player && typeof player.destroy === 'function') {
         player.destroy()
@@ -222,7 +242,7 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
       player = null
       playerRef.current = null
     }
-  }, [containerId, videoId, reloadKey])
+  }, [containerId, enabled, videoId, reloadKey])
 
   const setVolume = useCallback((level) => {
     volumeRef.current = level
@@ -236,9 +256,18 @@ export function useYouTubePlayer(containerId, videoId, initialVolume) {
     const player = playerRef.current
     if (!player || typeof player.getPlayerState !== 'function') return
     if (player.getPlayerState() === 1) {
+      window.clearTimeout(playAttemptTimeoutRef.current)
+      playAttemptTimeoutRef.current = null
       player.pauseVideo()
     } else {
       player.playVideo()
+      window.clearTimeout(playAttemptTimeoutRef.current)
+      playAttemptTimeoutRef.current = window.setTimeout(() => {
+        if (playerRef.current !== player || player.getPlayerState() === 1) return
+        player.pauseVideo()
+        setIsLoading(false)
+        setError('O vídeo não iniciou a reprodução. Use o ambiente local ou tente novamente.')
+      }, PLAYER_START_TIMEOUT)
     }
   }, [])
 

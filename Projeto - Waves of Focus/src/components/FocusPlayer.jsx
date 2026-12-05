@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ENVIRONMENTS, STORAGE_KEYS, getEnvironment, toWatchUrl } from '../constants'
+import { useAmbientAudio } from '../hooks/useAmbientAudio'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { useYouTubePlayer } from '../hooks/useYouTubePlayer'
 import EnvironmentSelector from './EnvironmentSelector.jsx'
@@ -44,16 +45,65 @@ export default function FocusPlayer() {
 
   const environment = getEnvironment(environmentId)
   const stationIndex = Math.max(0, ENVIRONMENTS.findIndex((env) => env.id === environmentId))
+  const isLocalOnly = Boolean(environment.localOnly)
 
-  const { isReady, isPlaying, isLoading, error, setVolume: setPlayerVolume, togglePlay, retry } =
-    useYouTubePlayer(PLAYER_CONTAINER_ID, environment.videoId, volume)
+  const {
+    isReady: isYouTubeReady,
+    isPlaying: isYouTubePlaying,
+    isLoading,
+    error,
+    setVolume: setPlayerVolume,
+    togglePlay: toggleYouTube,
+    retry,
+  } = useYouTubePlayer(PLAYER_CONTAINER_ID, environment.videoId, volume, !isLocalOnly)
+  const isFallback = isLocalOnly || Boolean(error)
+  const {
+    isPlaying: isAmbientPlaying,
+    audioError,
+    play: playAmbient,
+    pause: pauseAmbient,
+    setVolume: setAmbientVolume,
+  } = useAmbientAudio(environment.id, volume, isFallback)
+  const isReady = isYouTubeReady || isFallback
+  const isPlaying = isFallback ? isAmbientPlaying : isYouTubePlaying
 
-  const status = error ? 'error' : !isReady ? 'loading' : isPlaying ? 'playing' : 'paused'
-  const statusText = error ? 'Falha' : !isReady ? 'Sintonizando…' : isPlaying ? 'Tocando' : 'Pausado'
+  const status = isFallback
+    ? isAmbientPlaying
+      ? 'playing'
+      : 'paused'
+    : error
+      ? 'error'
+      : !isReady
+        ? 'loading'
+        : isPlaying
+          ? 'playing'
+          : 'paused'
+  const statusText = isFallback
+    ? isAmbientPlaying
+      ? 'Ambiente local'
+      : 'Local pausado'
+    : error
+      ? 'Falha'
+      : !isReady
+        ? 'Sintonizando…'
+        : isPlaying
+          ? 'Tocando'
+          : 'Pausado'
 
   useEffect(() => {
     setPlayerVolume(volume)
-  }, [volume, setPlayerVolume])
+    setAmbientVolume(volume)
+  }, [volume, setAmbientVolume, setPlayerVolume])
+
+  const togglePlay = () => {
+    if (!isFallback) {
+      toggleYouTube()
+    } else if (isAmbientPlaying) {
+      void pauseAmbient()
+    } else {
+      void playAmbient()
+    }
+  }
 
   const goToStation = (offset) => {
     const nextIndex = (stationIndex + offset + ENVIRONMENTS.length) % ENVIRONMENTS.length
@@ -112,13 +162,15 @@ export default function FocusPlayer() {
 
         <PlayerFrame
           containerId={PLAYER_CONTAINER_ID}
+          environment={environment}
           isLoading={isLoading}
           isReady={isReady}
           isPlaying={isPlaying}
-          error={error}
-          watchUrl={toWatchUrl(environment.videoId)}
+          isFallback={isFallback}
+          localOnly={isLocalOnly}
+          audioError={audioError}
+          watchUrl={environment.videoId ? toWatchUrl(environment.videoId) : null}
           onPlay={togglePlay}
-          onNextStation={() => goToStation(1)}
           onRetry={retry}
         />
 
@@ -145,16 +197,18 @@ export default function FocusPlayer() {
               {environment.title} — {environment.artist}
             </span>
           </div>
-          <a
-            className="yt-link"
-            href={toWatchUrl(environment.videoId)}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Abrir "${environment.title}" no YouTube`}
-            title="Assistir no YouTube"
-          >
-            <IconExternal width={18} height={18} />
-          </a>
+          {environment.videoId && (
+            <a
+              className="yt-link"
+              href={toWatchUrl(environment.videoId)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Abrir "${environment.title}" no YouTube`}
+              title="Assistir no YouTube"
+            >
+              <IconExternal width={18} height={18} />
+            </a>
+          )}
         </div>
 
         <EnvironmentSelector currentId={environmentId} onSelect={setEnvironmentId} />
