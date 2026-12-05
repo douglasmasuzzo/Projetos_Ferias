@@ -1,13 +1,13 @@
 # Waves of Focus
 
-Rádio de ambientes visuais e sonoros para foco e relaxamento. O app apresenta **4 estações**, com identidade visual própria e preferências salvas localmente. Três estações usam vídeos incorporados do YouTube; a estação Cidade à noite é totalmente local.
+Rádio de ambientes visuais e sonoros para foco e relaxamento. O app apresenta **4 estações** com vídeos incorporados do YouTube, identidade visual própria e preferências salvas localmente. Quando um vídeo falha, o app oferece uma alternativa ambiente local.
 
 ## Estações
 
 | Estação | Reprodução |
 | --- | --- |
 | Céu Lofi | **Above the Clouds** — Fantasy Lofi Lounge |
-| Cidade à noite (chuva) | Animação e áudio ambiente gerados no navegador |
+| Cidade à noite (chuva) | **Shibuya After Dark – Lofi Rain & Cozy Neon Balcony Nights \| 4K** — Shibuya After Rain |
 | Chuva Lofi | **Lofi Rain Ambience** — 90's City Night |
 | Cyberpunk (chuva neon) | **Neon Cyberpunk City Rain** — Lofi Ambient |
 
@@ -21,7 +21,7 @@ Rádio de ambientes visuais e sonoros para foco e relaxamento. O app apresenta *
 - **Player customizado**: play/pause, volume com mute, sem depender dos controles nativos do embed
 - **Tratamento de falhas**: fallback local se o vídeo falhar ou não começar a tocar após uma tentativa
 - **Modo ambiente local**: cenas animadas em CSS e ruído ambiente sintetizado com Web Audio API
-- **Cidade à noite**: funciona localmente, sem carregar a API ou incorporar vídeos do YouTube
+- **Cidade à noite**: vídeo de Shibuya com fallback ambiente local
 - **Metadados**: estação, título e artista do vídeo, com link para assistir no YouTube quando aplicável
 - **Persistência**: estação e volume salvos no `localStorage`
 - **Acessibilidade**: overlays com `role`/`aria`, foco visível e suporte a `prefers-reduced-motion`
@@ -78,8 +78,7 @@ public/
 
 ## Observações
 
-- A estação Cidade à noite tem `localOnly: true` em `src/constants.js` e não precisa de `videoId`.
-- Para ativar um vídeo em outra estação, configure o `videoId` correspondente em `src/constants.js`.
+- Os vídeos e metadados das estações ficam configurados em `src/constants.js`.
 - Vídeos externos podem deixar de funcionar; nesse caso, o fallback local mantém a estação utilizável.
 
 ## Possíveis evoluções

@@ -13,10 +13,9 @@ export const ENVIRONMENTS = [
   {
     id: 'rainy-city-night',
     label: 'Cidade à noite (chuva)',
-    title: 'Cidade chuvosa à noite',
-    artist: 'Ambiente local',
-    videoId: null,
-    localOnly: true,
+    title: 'Shibuya After Dark – Lofi Rain & Cozy Neon Balcony Nights | 4K',
+    artist: 'Shibuya After Rain',
+    videoId: 'zzu5bPR2aWE',
     icon: 'city',
     gradient: 'linear-gradient(180deg, #10121c 0%, #232946 55%, #3d4a7a 100%)',
   },
