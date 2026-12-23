@@ -14,7 +14,6 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 | [Gerenciamento de Senhas](./Projeto%20-%20Gerenciamento%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
 | [Interface Database](./Projeto%20-%20Interface%20Database/InterfaceCursos/) | Cliente desktop / API | Java, Swing, HttpClient, REST/JSON | Concluido |
 | [Karaokê Premium](./Projeto%20-%20Karaok%C3%AA%20Premium/) | Desktop / Terminal | Python, MPV, yt-dlp, Pytest | Concluido |
-| [Karaoke Sync Engine](./Projeto%20-%20Karaoke%20Sync%20Engine/) | Experimento | Estrutura reservada | Em planejamento |
 | [Monitoramento de Bateria](./Projeto%20-%20Monitoramento%20de%20Bateria/) | Desktop / Dados | Python, Tkinter, MySQL, Supabase | Concluido |
 | [Planejamento Semanal](./Projeto%20-%20Planejamento%20Semanal/) | Full-stack front-end | React, Vite, Supabase | Concluido |
 | [Terminal de Monitoramento](./Projeto%20-%20Terminal%20de%20Monitoramento/) | CLI / Sistema | Rust, sysinfo | Concluido |
@@ -42,10 +41,6 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 
 - **Terminal de Monitoramento:** programa em Rust que coleta modelo e uso da CPU, memoria total/usada e percentual de uso.
 - **Karaokê Premium:** sincroniza letras LRC com audio reproduzido pelo MPV, oferece busca interativa e memoriza ajustes de sincronizacao por musica.
-
-### Estrutura reservada
-
-- **Karaoke Sync Engine:** o diretorio existe, mas ainda nao contem uma implementacao funcional. Pode representar uma futura versao separada do mecanismo de sincronizacao usado no Karaoke Premium.
 
 ## Tecnologias utilizadas
 
@@ -158,7 +153,6 @@ Projetos_Ferias/
 ├── Projeto - Gerenciamento de Senhas/
 ├── Projeto - Interface Database/
 ├── Projeto - Karaokê Premium/
-├── Projeto - Karaoke Sync Engine/
 ├── Projeto - Monitoramento de Bateria/
 ├── Projeto - Planejamento Semanal/
 ├── Projeto - Terminal de Monitoramento/
