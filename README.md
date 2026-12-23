@@ -1,31 +1,183 @@
-# **Repositório Projeto_Ferias** # 
-Estudos Práticos em Desenvolvimento de Software (Front-end, Back-end e Client–Server)
+# Projetos de Ferias
 
-------------------------------------------------------------------------------------
+Colecao de projetos praticos desenvolvidos para estudar desenvolvimento de software em diferentes tecnologias e niveis de arquitetura.
 
-## **Sobre o Repositório** ##
-O repositório Projeto_Ferias foi criado com a finalidade de centralizar experimentos, estudos práticos e projetos acadêmicos desenvolvidos ao longo do período de recesso, com foco na consolidação de conceitos fundamentais de desenvolvimento de software.
-Inicialmente, o repositório era voltado exclusivamente a experimentos em Front-end, porém, ao longo de sua evolução, passou a incorporar projetos com arquitetura Client–Server, envolvendo Back-end, consumo de APIs REST e integração entre diferentes tecnologias.
+O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para aplicacoes completas com APIs, bancos de dados, interfaces graficas, sistemas em nuvem e arquitetura modular.
 
-### _Evolução do Escopo_ ###
+## Projetos desenvolvidos
 
-- _Fase Inicial – **Front-end**_
-  - HTML
-  - CSS
-  - JavaScript
+| Projeto | Area | Tecnologias | Status |
+| --- | --- | --- | --- |
+| [Animação - Bateria](./Projeto%20-%20Anima%C3%A7%C3%A3o%20(%20Bateria%20)/) | Front-end | HTML, CSS | Concluido |
+| [Animação - Botão](./Projeto%20-%20Anima%C3%A7%C3%A3o%20(%20Bot%C3%A3o%20)/) | Front-end | HTML, CSS, JavaScript | Concluido |
+| [Gerenciamento de Cursos](./Projeto%20-%20Gerenciamento%20de%20Cursos/) | Back-end / API REST | Node.js, Express, MySQL, CORS | Concluido |
+| [Gerenciamento de Senhas](./Projeto%20-%20Gerenciamento%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
+| [Interface Database](./Projeto%20-%20Interface%20Database/InterfaceCursos/) | Cliente desktop / API | Java, Swing, HttpClient, REST/JSON | Concluido |
+| [Karaokê Premium](./Projeto%20-%20Karaok%C3%AA%20Premium/) | Desktop / Terminal | Python, MPV, yt-dlp, Pytest | Concluido |
+| [Karaoke Sync Engine](./Projeto%20-%20Karaoke%20Sync%20Engine/) | Experimento | Estrutura reservada | Em planejamento |
+| [Monitoramento de Bateria](./Projeto%20-%20Monitoramento%20de%20Bateria/) | Desktop / Dados | Python, Tkinter, MySQL, Supabase | Concluido |
+| [Planejamento Semanal](./Projeto%20-%20Planejamento%20Semanal/) | Full-stack front-end | React, Vite, Supabase | Concluido |
+| [Terminal de Monitoramento](./Projeto%20-%20Terminal%20de%20Monitoramento/) | CLI / Sistema | Rust, sysinfo | Concluido |
+| [Verificador de Senhas](./Projeto%20-%20Verificador%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
+| [Waves of Focus](./Projeto%20-%20Waves%20of%20Focus/) | Front-end / Player | React, Vite, YouTube API, Web Audio | Concluido |
 
-( ~~Ênfase em estruturação de páginas, estilização e interatividade básica~~ ) 
+## Destaques por projeto
 
-- _Fase Atual – **Client–Server**_
-  - APIs REST com Node.js
-  - Banco de dados
-  - Consumo de API por aplicações cliente (Java)
-  - Comunicação via HTTP e JSON
+### Front-end e interfaces
 
-( Ênfase em separação de responsabilidades, arquitetura em camadas e integração entre sistemas )
+- **Animação - Bateria:** ilustracao de bateria construida apenas com HTML e CSS.
+- **Animação - Botão:** botao interativo com efeito visual calculado a partir da posicao do cursor.
+- **Gerenciamento de Senhas:** gera uma senha aleatoria e permite copiar o valor para a area de transferencia.
+- **Verificador de Senhas:** interface com quatro campos para validar uma senha fixa definida no JavaScript.
+- **Planejamento Semanal:** organiza atividades por dia e periodo, permite tipos personalizados e prioridades e sincroniza dados com Supabase.
+- **Waves of Focus:** radio visual com estações, player customizado, Web Audio, persistencia local e fallback ambiente.
 
--------------------------------------------------------------------------------------------------
+### Back-end e integracao
 
-# **Conclusão** #
+- **Gerenciamento de Cursos:** API REST em Node.js com Express, MySQL, CORS, Helmet, rotas e controllers organizados.
+- **Interface Database:** aplicacao Java com Swing que consome a API de cursos e converte JSON em objetos Java.
+- **Monitoramento de Bateria:** coleta dados com `psutil`, persiste no MySQL e no Supabase e mostra o estado em uma interface Tkinter.
 
-O Projeto_Ferias representa um espaço de aprendizado contínuo, onde conceitos teóricos são testados na prática, permitindo a compreensão real de como aplicações modernas são estruturadas, comunicam-se entre si e evoluem ao longo do tempo. O repositório permanece aberto a expansões futuras, incluindo novas linguagens, frameworks e abordagens arquiteturais.
+### Sistemas e terminal
+
+- **Terminal de Monitoramento:** programa em Rust que coleta modelo e uso da CPU, memoria total/usada e percentual de uso.
+- **Karaokê Premium:** sincroniza letras LRC com audio reproduzido pelo MPV, oferece busca interativa e memoriza ajustes de sincronizacao por musica.
+
+### Estrutura reservada
+
+- **Karaoke Sync Engine:** o diretorio existe, mas ainda nao contem uma implementacao funcional. Pode representar uma futura versao separada do mecanismo de sincronizacao usado no Karaoke Premium.
+
+## Tecnologias utilizadas
+
+| Categoria | Tecnologias |
+| --- | --- |
+| Front-end | HTML5, CSS3, JavaScript, React 18, Vite |
+| Back-end | Node.js, Express 5 |
+| Linguagens | JavaScript, Python, Java, Rust |
+| Bancos de dados | MySQL, Supabase/PostgreSQL |
+| Integracao | REST, JSON, HttpClient, YouTube IFrame API |
+| Interfaces | Swing, Tkinter, CSS responsivo, interface de terminal |
+| Ferramentas | npm, Cargo, pip, Pytest, Git |
+
+## Como executar os projetos
+
+Cada projeto possui suas dependencias e configuracoes proprias. Os comandos abaixo cobrem os principais grupos.
+
+### Projetos estaticos
+
+Abra o `index.html` diretamente em um navegador ou use uma extensao de servidor local no VS Code:
+
+- `Projeto - Animação ( Bateria )`
+- `Projeto - Animação ( Botão )`
+- `Projeto - Gerenciamento de Senhas`
+- `Projeto - Verificador de Senhas`
+
+### Gerenciamento de Cursos
+
+Configure o MySQL e as variaveis de ambiente no projeto antes da execucao.
+
+```bash
+cd "Projeto - Gerenciamento de Cursos"
+npm install
+node index.js
+```
+
+API local: `http://localhost:3000/cursos`
+
+### Interface Java
+
+Com o JDK instalado e a API do Gerenciamento de Cursos em execucao:
+
+```bash
+cd "Projeto - Interface Database/InterfaceCursos"
+javac -d out src/br/com/interfacecurso/**/*.java
+java -cp out br.com.interfacecurso.app.Main
+```
+
+### Aplicacoes React
+
+```bash
+cd "Projeto - Planejamento Semanal"
+npm install
+npm run dev
+```
+
+```bash
+cd "Projeto - Waves of Focus"
+npm install
+npm run dev
+```
+
+Os projetos React podem ser verificadas com:
+
+```bash
+npm run lint
+npm run build
+```
+
+### Monitoramento de Bateria
+
+```bash
+cd "Projeto - Monitoramento de Bateria"
+pip install -r requirements.txt
+python main.py
+```
+
+O projeto usa variaveis de ambiente para MySQL e Supabase. Veja o README interno para os detalhes de configuracao.
+
+### Karaokê Premium
+
+```bash
+cd "Projeto - Karaokê Premium"
+pip install syncedlyrics python-dotenv pytest yt-dlp
+python main.py
+```
+
+Executar testes:
+
+```bash
+python -m pytest
+```
+
+O projeto depende de um player MPV configuravel por variavel de ambiente.
+
+### Terminal de Monitoramento
+
+```bash
+cd "Projeto - Terminal de Monitoramento"
+cargo run
+```
+
+## Estrutura do repositorio
+
+```text
+Projetos_Ferias/
+├── Projeto - Animação ( Bateria )/
+├── Projeto - Animação ( Botão )/
+├── Projeto - Gerenciamento de Cursos/
+├── Projeto - Gerenciamento de Senhas/
+├── Projeto - Interface Database/
+├── Projeto - Karaokê Premium/
+├── Projeto - Karaoke Sync Engine/
+├── Projeto - Monitoramento de Bateria/
+├── Projeto - Planejamento Semanal/
+├── Projeto - Terminal de Monitoramento/
+├── Projeto - Verificador de Senhas/
+└── Projeto - Waves of Focus/
+```
+
+## Objetivos de estudo
+
+- praticar estrutura semantica e responsividade
+- consolidar JavaScript basico e manipulacao do DOM
+- construir componentes reutilizaveis em React
+- aplicar arquitetura em camadas
+- consumir e construir APIs REST
+- integrar aplicacoes em diferentes linguagens
+- utilizar bancos relacionais e servicos em nuvem
+- trabalhar com interfaces desktop, terminal e web
+- aplicar variaveis de ambiente, testes e controle de versoes
+
+## Licenca
+
+Consulte o arquivo [LICENSE](./LICENSE) para os termos de uso do repositorio.
