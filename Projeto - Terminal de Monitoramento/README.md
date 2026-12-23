@@ -1,11 +1,15 @@
 # Terminal de Monitoramento
 
-Aplicacao de linha de comando escrita em Rust que coleta e exibe informacoes
-basicas de CPU e memoria RAM em uma janela desenhada com caracteres ASCII.
+Aplicacao grafica desktop escrita em Rust que monitora o uso da CPU e da
+memoria RAM. Os indicadores sao atualizados em tempo real, aproximadamente a
+cada segundo.
+
+![Imagem Ilustrativa](/src/system/exhibiting)
 
 ## Requisitos
 
 - Rust e Cargo instalados
+- Ambiente desktop compativel com a abertura de janelas nativas
 
 ## Executar
 
@@ -15,28 +19,25 @@ Na pasta do projeto, rode:
 cargo run
 ```
 
-O Cargo baixa as dependencias na primeira compilacao. A coleta da CPU aguarda
-uma segunda amostra para calcular o uso; em seguida, o programa exibe os dados
-e termina.
+O Cargo baixa e compila as dependencias na primeira execucao. A janela mostra
+o uso global da CPU, o uso da memoria RAM e, quando disponiveis, o modelo do
+processador, a quantidade de nucleos logicos e a memoria total e usada.
 
-## Exemplo de saida
+## Formatar o codigo
 
-```text
-+--------------------------------------+
-| TERMINAL DE MONITORAMENTO            |
-+--------------------------------------+
-| PROCESSADOR                          |
-| Modelo: <modelo detectado>           |
-| Nucleos logicos: <quantidade>        |
-| Uso global: <percentual>%            |
-| MEMORIA RAM                          |
-| Total: <valor> GB                    |
-| Usada: <valor> GB                    |
-| Percentual: <percentual>%            |
-+--------------------------------------+
+Para formatar os arquivos Rust:
+
+```bash
+cargo fmt
 ```
 
-Os valores variam conforme o hardware e o estado do sistema.
+Para verificar a formatacao sem alterar arquivos:
+
+```bash
+cargo fmt --check
+```
+
+O `rustfmt` formata codigo Rust; ele nao formata o arquivo `Cargo.toml`.
 
 ## Estrutura
 
@@ -53,13 +54,14 @@ Os valores variam conforme o hardware e o estado do sistema.
         `-- memory.rs
 ```
 
-- `src/main.rs`: coleta os dados e monta a janela de terminal.
+- `src/main.rs`: configura a janela, desenha os indicadores e atualiza os dados.
 - `src/system/cpu.rs`: coleta modelo, nucleos logicos e uso global da CPU.
 - `src/system/memory.rs`: coleta memoria total, usada e percentual de uso.
 - `Cargo.toml`: configura o pacote e suas dependencias.
 - `Cargo.lock`: registra as versoes resolvidas das dependencias.
 
-## Dependencia
+## Dependencias
 
-O projeto usa [`sysinfo`](https://crates.io/crates/sysinfo) para consultar as
-informacoes do sistema.
+- [`eframe`](https://crates.io/crates/eframe): janela nativa e interface baseada
+  em egui.
+- [`sysinfo`](https://crates.io/crates/sysinfo): consulta informacoes do sistema.
