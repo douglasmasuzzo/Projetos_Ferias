@@ -1,0 +1,9 @@
+[package]
+name = "pulselab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+sysinfo = "=0.40.5"
+eframe = "=0.31.1"
+starship-battery = "=0.12.0"
