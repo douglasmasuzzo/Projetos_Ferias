@@ -12,7 +12,10 @@ use sysinfo::{MINIMUM_CPU_UPDATE_INTERVAL, System};
 use crate::{
     collectors,
     models::metrics::SystemSnapshot,
-    services::battery_monitor::{BatteryMonitor, BatteryStatus},
+    services::{
+        battery_monitor::{BatteryMonitor, BatteryStatus},
+        persistence,
+    },
 };
 
 #[derive(Clone)]
@@ -34,7 +37,7 @@ pub struct TelemetryWorker {
 }
 
 impl TelemetryWorker {
-    pub fn start() -> Self {
+    pub fn start(connection: rusqlite::Connection) -> Self {
         let shared = Arc::new(Mutex::new(TelemetryState::WarmingUp));
         let worker_state = Arc::clone(&shared);
         let (stop, stop_rx) = mpsc::channel::<()>();
@@ -77,6 +80,11 @@ impl TelemetryWorker {
                         memory,
                         battery: battery.metrics,
                     };
+
+                    if let Err(error) = persistence::save_snapshot(&connection, &snapshot) {
+                        publish(&worker_state, TelemetryState::Error(error.to_string()));
+                        break;
+                    }
 
                     publish(
                         &worker_state,
