@@ -16,6 +16,7 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 | [Karaokê Premium](./Projeto%20-%20Karaok%C3%AA%20Premium/) | Desktop / Terminal | Python, MPV, yt-dlp, Pytest | Concluido |
 | [Monitoramento de Bateria](./Projeto%20-%20Monitoramento%20de%20Bateria/) | Desktop / Dados | Python, Tkinter, MySQL, Supabase | Concluido |
 | [Planejamento Semanal](./Projeto%20-%20Planejamento%20Semanal/) | Full-stack front-end | React, Vite, Supabase | Concluido |
+| [PulseLab](./Projeto%20-%20PulseLab/) | Desktop / Monitoramento de sistema | Rust, eframe, egui, sysinfo, SQLite | Em desenvolvimento |
 | [Terminal de Monitoramento](./Projeto%20-%20Terminal%20de%20Monitoramento/) | CLI / Sistema | Rust, sysinfo | Concluido |
 | [Verificador de Senhas](./Projeto%20-%20Verificador%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
 | [Waves of Focus](./Projeto%20-%20Waves%20of%20Focus/) | Front-end / Player | React, Vite, YouTube API, Web Audio | Concluido |
@@ -39,6 +40,7 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 
 ### Sistemas e terminal
 
+- **PulseLab:** aplicativo desktop em Rust que monitora CPU, memoria e bateria, persiste amostras localmente em SQLite e apresenta historico com graficos e estatisticas.
 - **Terminal de Monitoramento:** programa em Rust que coleta modelo e uso da CPU, memoria total/usada e percentual de uso.
 - **Karaokê Premium:** sincroniza letras LRC com audio reproduzido pelo MPV, oferece busca interativa e memoriza ajustes de sincronizacao por musica.
 
@@ -49,9 +51,9 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 | Front-end | HTML5, CSS3, JavaScript, React 18, Vite |
 | Back-end | Node.js, Express 5 |
 | Linguagens | JavaScript, Python, Java, Rust |
-| Bancos de dados | MySQL, Supabase/PostgreSQL |
+| Bancos de dados | SQLite, MySQL, Supabase/PostgreSQL |
 | Integracao | REST, JSON, HttpClient, YouTube IFrame API |
-| Interfaces | Swing, Tkinter, CSS responsivo, interface de terminal |
+| Interfaces | eframe/egui, Swing, Tkinter, CSS responsivo, interface de terminal |
 | Ferramentas | npm, Cargo, pip, Pytest, Git |
 
 ## Como executar os projetos
@@ -143,6 +145,19 @@ cd "Projeto - Terminal de Monitoramento"
 cargo run
 ```
 
+### PulseLab
+
+```bash
+cd "Projeto - PulseLab"
+cargo run
+```
+
+Para executar os testes do projeto:
+
+```bash
+cargo test
+```
+
 ## Estrutura do repositorio
 
 ```text
@@ -155,6 +170,7 @@ Projetos_Ferias/
 ├── Projeto - Karaokê Premium/
 ├── Projeto - Monitoramento de Bateria/
 ├── Projeto - Planejamento Semanal/
+├── Projeto - PulseLab/
 ├── Projeto - Terminal de Monitoramento/
 ├── Projeto - Verificador de Senhas/
 └── Projeto - Waves of Focus/
