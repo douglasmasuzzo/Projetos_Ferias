@@ -60,7 +60,9 @@
 
 mod app;
 mod collectors;
+mod database;
 mod models;
+mod repositories;
 mod services;
 mod ui;
 //
