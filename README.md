@@ -16,7 +16,7 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 | [Karaokê Premium](./Projeto%20-%20Karaok%C3%AA%20Premium/) | Desktop / Terminal | Python, MPV, yt-dlp, Pytest | Concluido |
 | [Monitoramento de Bateria](./Projeto%20-%20Monitoramento%20de%20Bateria/) | Desktop / Dados | Python, Tkinter, MySQL, Supabase | Concluido |
 | [Planejamento Semanal](./Projeto%20-%20Planejamento%20Semanal/) | Full-stack front-end | React, Vite, Supabase | Concluido |
-| [PulseLab](./Projeto%20-%20PulseLab/) | Desktop / Monitoramento de sistema | Rust, eframe, egui, sysinfo, SQLite | Em desenvolvimento |
+| [PulseLab](./Projeto%20-%20PulseLab/) | Desktop / Monitoramento de sistema | Rust, eframe, egui, sysinfo, SQLite | Concluído |
 | [Terminal de Monitoramento](./Projeto%20-%20Terminal%20de%20Monitoramento/) | CLI / Sistema | Rust, sysinfo | Concluido |
 | [Verificador de Senhas](./Projeto%20-%20Verificador%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
 | [Waves of Focus](./Projeto%20-%20Waves%20of%20Focus/) | Front-end / Player | React, Vite, YouTube API, Web Audio | Concluido |
