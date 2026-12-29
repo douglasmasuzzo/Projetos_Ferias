@@ -17,6 +17,7 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 | [Monitoramento de Bateria](./Projeto%20-%20Monitoramento%20de%20Bateria/) | Desktop / Dados | Python, Tkinter, MySQL, Supabase | Concluido |
 | [Planejamento Semanal](./Projeto%20-%20Planejamento%20Semanal/) | Full-stack front-end | React, Vite, Supabase | Concluido |
 | [PulseLab](./Projeto%20-%20PulseLab/) | Desktop / Monitoramento de sistema | Rust, eframe, egui, sysinfo, SQLite | Concluído |
+| [Portfólio Web](./Projeto%20-%20Portf%C3%B3lio%20Web/) | Front-end / SPA | Vue 3, Vite | Concluido |
 | [Verificador de Senhas](./Projeto%20-%20Verificador%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
 | [Waves of Focus](./Projeto%20-%20Waves%20of%20Focus/) | Front-end / Player | React, Vite, YouTube API, Web Audio | Concluido |
 
@@ -28,6 +29,7 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 - **Animação - Botão:** botao interativo com efeito visual calculado a partir da posicao do cursor.
 - **Gerenciamento de Senhas:** gera uma senha aleatoria e permite copiar o valor para a area de transferencia.
 - **Verificador de Senhas:** interface com quatro campos para validar uma senha fixa definida no JavaScript.
+- **Portfólio Web:** SPA em Vue 3 que apresenta os projetos do repositório, com busca por nome/tecnologia, filtros por categoria e links para os respectivos códigos-fonte.
 - **Planejamento Semanal:** organiza atividades por dia e periodo, permite tipos personalizados e prioridades e sincroniza dados com Supabase.
 - **Waves of Focus:** radio visual com estações, player customizado, Web Audio, persistencia local e fallback ambiente.
 
@@ -46,7 +48,7 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 
 | Categoria | Tecnologias |
 | --- | --- |
-| Front-end | HTML5, CSS3, JavaScript, React 18, Vite |
+| Front-end | HTML5, CSS3, JavaScript, React 18, Vue 3, Vite |
 | Back-end | Node.js, Express 5 |
 | Linguagens | JavaScript, Python, Java, Rust |
 | Bancos de dados | SQLite, MySQL, Supabase/PostgreSQL |
@@ -110,6 +112,21 @@ npm run lint
 npm run build
 ```
 
+### Portfólio Web
+
+```bash
+cd "Projeto - Portfólio Web"
+npm install
+npm run dev
+```
+
+Para validar a versão estática de produção:
+
+```bash
+npm run build
+npm run preview
+```
+
 ### Monitoramento de Bateria
 
 ```bash
@@ -162,6 +179,7 @@ Projetos_Ferias/
 ├── Projeto - Monitoramento de Bateria/
 ├── Projeto - Planejamento Semanal/
 ├── Projeto - PulseLab/
+├── Projeto - Portfólio Web/
 ├── Projeto - Verificador de Senhas/
 └── Projeto - Waves of Focus/
 ```
