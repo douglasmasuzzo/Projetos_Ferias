@@ -20,7 +20,7 @@ pub fn open_database() -> Result<Connection, Box<dyn Error>> {
         PRAGMA foreign_keys = ON;
         PRAGMA journal_mode = WAL;
         PRAGMA synchronous = NORMAL;
-        PRAGA busy_timeout = 5000; ",
+        PRAGMA busy_timeout = 5000; ",
     )?; // habilita a verificação de chaves estrangeiras
     Ok(connection)
 }
