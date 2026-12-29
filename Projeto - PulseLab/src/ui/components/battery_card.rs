@@ -5,72 +5,64 @@ use eframe::egui::{self, RichText};
 use crate::{
     models::metrics::{BatteryMetrics, BatteryState},
     services::{battery_monitor::BatteryStatus, telemetry::TelemetryState},
-    ui::theme,
+    ui::{components::graphics, theme},
 };
 
 pub fn show(ui: &mut egui::Ui, telemetry: &TelemetryState) {
-    egui::Frame::new()
-        .fill(theme::SURFACE)
-        .corner_radius(egui::CornerRadius::same(12))
-        .inner_margin(egui::Margin::same(16))
-        .show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.label(RichText::new("Bateria").size(20.0).color(theme::TEXT));
-            ui.add_space(4.0);
+    theme::card().show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.label(RichText::new("Bateria").size(15.0).color(theme::MUTED));
+        ui.add_space(4.0);
 
-            match telemetry {
-                TelemetryState::Live {
-                    snapshot,
-                    battery_status,
-                    battery_sampled_at,
-                    ..
-                } => match battery_status {
-                    BatteryStatus::Checking => {
-                        message(ui, "Aguardando a primeira leitura...", theme::MUTED);
-                    }
-                    BatteryStatus::NotPresent => {
-                        message(ui, "Nenhuma bateria detectada", theme::MUTED);
-                    }
-                    BatteryStatus::Unavailable(error) => {
-                        message(
-                            ui,
-                            "Leitura de bateria indisponível (nova tentativa em 10 s)",
-                            theme::ACCENT,
-                        );
-                        ui.label(RichText::new(error).size(12.0).color(theme::MUTED));
-                    }
-                    BatteryStatus::Available => {
-                        match (snapshot.battery.as_ref(), battery_sampled_at) {
-                            (Some(metrics), Some(at))
-                                if at.elapsed() <= Duration::from_secs(25) =>
-                            {
-                                show_metrics(ui, metrics);
-                                ui.add_space(4.0);
-                                ui.label(
-                                    RichText::new(format!(
-                                        "Última leitura: {:.0} s atrás",
-                                        at.elapsed().as_secs_f32()
-                                    ))
-                                    .size(12.0)
-                                    .color(theme::MUTED),
-                                );
-                            }
-                            _ => message(
-                                ui,
-                                "Leitura de bateria desatualizada ou indisponível",
-                                theme::ACCENT,
-                            ),
-                        }
-                    }
-                },
-                TelemetryState::WarmingUp => {
+        match telemetry {
+            TelemetryState::Live {
+                snapshot,
+                battery_status,
+                battery_sampled_at,
+                ..
+            } => match battery_status {
+                BatteryStatus::Checking => {
                     message(ui, "Aguardando a primeira leitura...", theme::MUTED);
                 }
-                TelemetryState::Error(_) => {
-                    message(ui, "Serviço de telemetria indisponível", theme::ACCENT);
+                BatteryStatus::NotPresent => {
+                    message(ui, "Nenhuma bateria detectada", theme::MUTED);
                 }
+                BatteryStatus::Unavailable(error) => {
+                    message(
+                        ui,
+                        "Leitura de bateria indisponível (nova tentativa em 10 s)",
+                        theme::ACCENT,
+                    );
+                    ui.label(RichText::new(error).size(12.0).color(theme::MUTED));
+                }
+                BatteryStatus::Available => match (snapshot.battery.as_ref(), battery_sampled_at) {
+                    (Some(metrics), Some(at)) if at.elapsed() <= Duration::from_secs(25) => {
+                        show_metrics(ui, metrics);
+                        ui.add_space(4.0);
+                        ui.label(
+                            RichText::new(format!(
+                                "Última leitura: {:.0} s atrás",
+                                at.elapsed().as_secs_f32()
+                            ))
+                            .size(12.0)
+                            .color(theme::MUTED),
+                        );
+                    }
+                    _ => message(
+                        ui,
+                        "Leitura de bateria desatualizada ou indisponível",
+                        theme::ACCENT,
+                    ),
+                },
+            },
+            TelemetryState::WarmingUp => {
+                message(ui, "Aguardando a primeira leitura...", theme::MUTED);
             }
-        });
+            TelemetryState::Error(_) => {
+                message(ui, "Serviço de telemetria indisponível", theme::ACCENT);
+            }
+        }
+    });
 }
 
 fn message(ui: &mut egui::Ui, text: &str, color: egui::Color32) {
@@ -97,6 +89,9 @@ fn show_metrics(ui: &mut egui::Ui, metrics: &BatteryMetrics) {
     };
 
     ui.horizontal(|ui| {
+        if let Some(percent) = charge {
+            graphics::battery_icon(ui, percent, charge_color);
+        }
         ui.label(RichText::new(state).color(color));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             ui.label(
@@ -106,11 +101,6 @@ fn show_metrics(ui: &mut egui::Ui, metrics: &BatteryMetrics) {
             );
         });
     });
-
-    // Ausência de dados não pode desenhar uma carga de 0%.
-    if let Some(percent) = charge {
-        ui.add(egui::ProgressBar::new(percent / 100.0).fill(charge_color));
-    }
 
     ui.add_space(8.0);
     ui.columns(3, |columns| {
