@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use eframe::egui::{self, RichText};
+use eframe::egui::{self, Color32, RichText, Sense, Vec2};
 
 use crate::{
     models::statistics::{HistoryStatistics, MetricStatistics},
@@ -91,13 +91,18 @@ pub fn show(
     let bar = egui::Frame::new()
         .fill(theme::BACKGROUND)
         .inner_margin(egui::Margin::symmetric(24, 12));
+    let is_live = status == "AO VIVO";
 
     egui::TopBottomPanel::top("header")
         .frame(bar)
         .show(ctx, |ui| {
             ui.horizontal(|ui| {
                 ui.label(RichText::new("PulseLab").size(24.0).strong());
-                ui.label(RichText::new(status).size(12.0).color(status_color));
+                if is_live {
+                    live_indicator(ui);
+                } else {
+                    ui.label(RichText::new(status).size(12.0).color(status_color));
+                }
             });
             ui.horizontal(|ui| {
                 ui.selectable_value(&mut tab, Tab::Overview, "Visão geral");
@@ -198,6 +203,23 @@ pub fn show(
                 }
             });
     });
+}
+
+fn live_indicator(ui: &mut egui::Ui) {
+    let (rect, response) = ui.allocate_exact_size(Vec2::splat(20.0), Sense::hover());
+    let time = ui.ctx().input(|input| input.time) as f32;
+    let pulse = ((time * std::f32::consts::TAU / 1.8).sin() + 1.0) * 0.5;
+    let center = rect.center();
+    let painter = ui.painter();
+
+    painter.circle_filled(
+        center,
+        5.0 + pulse * 4.0,
+        Color32::from_rgba_unmultiplied(74, 209, 150, (18.0 + pulse * 42.0) as u8),
+    );
+    painter.circle_filled(center, 4.0, theme::GREEN);
+
+    response.on_hover_text("Ao vivo");
 }
 
 #[derive(Clone, Copy, Default, PartialEq, Hash)]
