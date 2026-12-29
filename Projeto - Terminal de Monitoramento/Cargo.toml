@@ -1,8 +1,0 @@
-[package]
-name = "terminal-de-monitoramento"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]
-eframe = "0.31.1"
-sysinfo = "0.40.5"

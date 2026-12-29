@@ -17,7 +17,6 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 | [Monitoramento de Bateria](./Projeto%20-%20Monitoramento%20de%20Bateria/) | Desktop / Dados | Python, Tkinter, MySQL, Supabase | Concluido |
 | [Planejamento Semanal](./Projeto%20-%20Planejamento%20Semanal/) | Full-stack front-end | React, Vite, Supabase | Concluido |
 | [PulseLab](./Projeto%20-%20PulseLab/) | Desktop / Monitoramento de sistema | Rust, eframe, egui, sysinfo, SQLite | Concluído |
-| [Terminal de Monitoramento](./Projeto%20-%20Terminal%20de%20Monitoramento/) | CLI / Sistema | Rust, sysinfo | Concluido |
 | [Verificador de Senhas](./Projeto%20-%20Verificador%20de%20Senhas/) | Front-end | HTML, CSS, JavaScript | Concluido |
 | [Waves of Focus](./Projeto%20-%20Waves%20of%20Focus/) | Front-end / Player | React, Vite, YouTube API, Web Audio | Concluido |
 
@@ -41,7 +40,6 @@ O repositorio comeca com exercicios de HTML, CSS e JavaScript e evolui para apli
 ### Sistemas e terminal
 
 - **PulseLab:** aplicativo desktop em Rust que monitora CPU, memoria e bateria, persiste amostras localmente em SQLite e apresenta historico com graficos e estatisticas.
-- **Terminal de Monitoramento:** programa em Rust que coleta modelo e uso da CPU, memoria total/usada e percentual de uso.
 - **Karaokê Premium:** sincroniza letras LRC com audio reproduzido pelo MPV, oferece busca interativa e memoriza ajustes de sincronizacao por musica.
 
 ## Tecnologias utilizadas
@@ -138,13 +136,6 @@ python -m pytest
 
 O projeto depende de um player MPV configuravel por variavel de ambiente.
 
-### Terminal de Monitoramento
-
-```bash
-cd "Projeto - Terminal de Monitoramento"
-cargo run
-```
-
 ### PulseLab
 
 ```bash
@@ -171,7 +162,6 @@ Projetos_Ferias/
 ├── Projeto - Monitoramento de Bateria/
 ├── Projeto - Planejamento Semanal/
 ├── Projeto - PulseLab/
-├── Projeto - Terminal de Monitoramento/
 ├── Projeto - Verificador de Senhas/
 └── Projeto - Waves of Focus/
 ```
