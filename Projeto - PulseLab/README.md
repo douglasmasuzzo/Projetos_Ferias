@@ -2,7 +2,7 @@
 
 Aplicativo desktop local para monitorar recursos do computador e consultar seu histórico. O PulseLab coleta uso de CPU e memória, acompanha a bateria quando disponível e armazena amostras em SQLite.
 
-![alt text](/docs/image.png)
+![imagem ilustrada](docs/image.png)
 
 ## Funcionalidades
 
