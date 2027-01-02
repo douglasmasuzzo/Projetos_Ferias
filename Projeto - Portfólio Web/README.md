@@ -20,7 +20,7 @@ O resultado de produção é gerado em `dist/` e pode ser hospedado como site es
 
 ## Publicar no GitHub Pages
 
-O workflow em `.github/workflows/deploy-portfolio.yml` compila o portfólio ao enviar
+O workflow em `../.github/workflows/deploy-portfolio.yml` compila o portfólio ao enviar
 alterações para `main`. Nas configurações do repositório, em **Settings → Pages → Build
 and deployment**, selecione **GitHub Actions** como origem. Após a execução do workflow,
 o site ficará disponível em <https://douglasmasuzzo.github.io/Projetos_Ferias/>.
